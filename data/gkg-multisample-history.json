@@ -286,5 +286,17 @@
     "meanMatchRate": 0.9018,
     "totalGkgUniqueUrls": 9698,
     "totalMatchedUrls": 8702
+  },
+  {
+    "date": "2026-12-06",
+    "startedAt": "2026-12-06T12:24:59.929Z",
+    "completedAt": "2026-12-06T12:25:57.065Z",
+    "status": "PARTIAL",
+    "requestedSamples": 10,
+    "completeSamples": 9,
+    "weightedMatchRate": 0.8932,
+    "meanMatchRate": 0.8928,
+    "totalGkgUniqueUrls": 4203,
+    "totalMatchedUrls": 3754
   }
 ]
