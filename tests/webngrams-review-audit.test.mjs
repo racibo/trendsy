@@ -121,25 +121,3 @@ test("groups subdomains into approximate publisher families without merging sepa
   assert.match(audit.interpretation.publisherFamilyHeuristic, /not a full Public Suffix List/);
 });
 
-test("groups subdomains into approximate publisher families without merging separate country domains", () => {
-  const data = snapshot();
-  const context = "A sufficiently long context snippet for publisher family grouping.";
-  data.results[0].evidence = [
-    { url: "https://magic107.iheart.com/content/story-with-a-long-distinctive-slug", context },
-    { url: "https://z107fm.iheart.com/content/story-with-a-long-distinctive-slug", context },
-    { url: "https://www.northwaleschronicle.co.uk/news/story-with-a-long-distinctive-slug", context },
-    { url: "https://www.thenorthernecho.co.uk/news/story-with-a-long-distinctive-slug", context }
-  ];
-
-  const audit = createWebNgramsReviewAudit(data);
-  const candidate = audit.candidates[0];
-  assert.equal(candidate.domainCount, 4);
-  assert.equal(candidate.publisherFamilyCount, 3);
-  assert.equal(candidate.publisherFamilyCounts["iheart.com"], 2);
-  assert.equal(candidate.publisherFamilyCounts["northwaleschronicle.co.uk"], 1);
-  assert.equal(candidate.publisherFamilyCounts["thenorthernecho.co.uk"], 1);
-  assert.equal(candidate.topPublisherFamily, "iheart.com");
-  assert.equal(candidate.topPublisherFamilyShare, 0.5);
-  assert.ok(candidate.qualityFlags.includes("evidence_sample_concentrated_in_one_publisher_family"));
-  assert.match(audit.interpretation.publisherFamilyHeuristic, /not a full Public Suffix List/);
-});
