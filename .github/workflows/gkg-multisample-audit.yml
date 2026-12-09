@@ -46,7 +46,14 @@ jobs:
           node-version: 24
       - run: npm run check:gkg-multisample
       - name: Collect ten GKG batches and matching Web NGrams windows
-        run: npm run gkg:multisample
+        run: |
+          npm run gkg:multisample || echo "::warning::Initial GKG audit command failed; checking whether a diagnostic report was produced."
+          if ! node --input-type=module -e 'import fs from "node:fs/promises"; const r = JSON.parse(await fs.readFile("output/gkg-multisample-audit.json", "utf8")); process.exit(r.status === "COMPLETE" ? 0 : 1)' 2>/dev/null; then
+            echo "::warning::GKG coverage is incomplete or no report was produced. Waiting 15 minutes for delayed GKG/Web NGrams publication, then retrying once."
+            sleep 900
+            npm run gkg:multisample || echo "::warning::Recovery audit command failed; retaining any existing diagnostic report."
+          fi
+          test -s output/gkg-multisample-audit.json
         env:
           GKG_SAMPLE_COUNT: 10
           GKG_SAMPLE_SPACING_MINUTES: 150
@@ -83,6 +90,16 @@ jobs:
               sleep 2
             done
           fi
+      - name: Fail workflow when GKG coverage remains partial
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs/promises";
+          const report = JSON.parse(await fs.readFile("output/gkg-multisample-audit.json", "utf8"));
+          if (report.status !== "COMPLETE") {
+            console.error(`GKG coverage remains ${report.status}: ${report.summary.completeSamples}/${report.summary.requestedSamples} samples.`);
+            process.exit(1);
+          }
+          NODE
       - name: Publish audit summary
         if: always() && hashFiles('output/gkg-multisample-audit.md') != ''
         run: cat output/gkg-multisample-audit.md >> "$GITHUB_STEP_SUMMARY"
