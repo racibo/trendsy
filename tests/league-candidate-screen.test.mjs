@@ -73,3 +73,56 @@ test("classifies candidates with location cross-signals as places", () => {
   assert.equal(result.candidateType, "place");
   assert.equal(result.eligibleForReview, true);
 });
+
+test("marks candidates outside the rotating daily headline batch as unknown, not failed", () => {
+  const result = scoreLeagueCandidate(candidate("Not audited today"), null, 30);
+  assert.equal(result.relevance.auditStatus, "NOT_IN_DAILY_BATCH");
+  assert.ok(result.reviewFlags.includes("headline_audit_not_in_daily_batch"));
+  assert.equal(result.reviewFlags.includes("headline_audit_unavailable_or_failed"), false);
+  assert.equal(result.scoreComponents.articleRelevance, null);
+  assert.equal(result.scoreCoverage, 0.95);
+  assert.equal(result.scoreStatus, "PROVISIONAL");
+});
+
+test("does not score a partially completed headline audit as zero evidence", () => {
+  const result = scoreLeagueCandidate(candidate("Partially audited"), {
+    exactPhrase: { status: "ok", gkgEvidenceUrlMatches: 0, headlineExactPhraseCount: 0 },
+    repeat2: { status: "error", gkgEvidenceUrlMatches: 0, headlineExactPhraseCount: 0 }
+  }, 30);
+  assert.equal(result.relevance.auditStatus, "PARTIAL");
+  assert.ok(result.reviewFlags.includes("headline_audit_partial"));
+  assert.equal(result.scoreComponents.articleRelevance, null);
+  assert.equal(result.scoreCoverage, 0.95);
+});
+
+test("uses a known zero only after both headline queries completed successfully", () => {
+  const result = scoreLeagueCandidate(candidate("Fully audited"), {
+    exactPhrase: { status: "ok", gkgEvidenceUrlMatches: 0, headlineExactPhraseCount: 0 },
+    repeat2: { status: "ok", gkgEvidenceUrlMatches: 0, headlineExactPhraseCount: 0 }
+  }, 30);
+  assert.equal(result.relevance.auditStatus, "COMPLETE");
+  assert.equal(result.scoreComponents.articleRelevance, 0);
+  assert.equal(result.scoreCoverage, 1);
+  assert.ok(result.reviewFlags.includes("no_headline_or_gkg_url_confirmation"));
+});
+
+test("reports daily audit coverage in the candidate screen summary", () => {
+  const discovery = {
+    status: "COMPLETE",
+    summary: { completeSamples: 30 },
+    candidates: [candidate("Audited"), candidate("Not audited")]
+  };
+  const relevance = {
+    candidates: [{
+      normalizedName: "audited",
+      exactPhrase: { status: "ok", gkgEvidenceUrlMatches: 1, headlineExactPhraseCount: 1 },
+      repeat2: { status: "ok", gkgEvidenceUrlMatches: 0, headlineExactPhraseCount: 0 }
+    }]
+  };
+  const report = buildLeagueCandidateScreen(discovery, relevance);
+  assert.equal(report.schemaVersion, 2);
+  assert.equal(report.summary.candidatesWithCompleteHeadlineAudit, 1);
+  assert.equal(report.summary.candidatesNotInDailyHeadlineBatch, 1);
+  assert.equal(report.summary.provisionalScores, 1);
+  assert.match(report.methodology.cautions.join(" "), /neutral midpoint/);
+});
