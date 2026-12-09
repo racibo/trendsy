@@ -4,7 +4,8 @@ import {
   buildRelevanceQueries,
   normalizeArticleUrl,
   scoreHeadline,
-  summarizeArticleResults
+  summarizeArticleResults,
+  selectDailyCandidateBatch
 } from "../scripts/gkg-article-relevance-utils.mjs";
 
 test("builds exact phrase and proximity query for multi-token candidates", () => {
@@ -56,4 +57,23 @@ test("uses a repeated-token filter for ambiguous single-token candidates", () =>
     contextOperator: "repeat3",
     repeatQuery: '"Paris" repeat3:"paris"'
   });
+});
+
+test("rotates relevance checks through the candidate pool by UTC day", () => {
+  const candidates = Array.from({ length: 10 }, (_, index) => ({ name: "candidate-" + index }));
+  const first = selectDailyCandidateBatch(candidates, 4, 0);
+  const second = selectDailyCandidateBatch(candidates, 4, 1);
+  const third = selectDailyCandidateBatch(candidates, 4, 2);
+  const nextCycle = selectDailyCandidateBatch(candidates, 4, 3);
+
+  assert.deepEqual(first.candidates.map(item => item.name), ["candidate-0", "candidate-1", "candidate-2", "candidate-3"]);
+  assert.deepEqual(second.candidates.map(item => item.name), ["candidate-4", "candidate-5", "candidate-6", "candidate-7"]);
+  assert.deepEqual(third.candidates.map(item => item.name), ["candidate-8", "candidate-9"]);
+  assert.deepEqual(nextCycle.candidates.map(item => item.name), ["candidate-0", "candidate-1", "candidate-2", "candidate-3"]);
+  assert.equal(first.batchCount, 3);
+});
+
+test("rejects invalid relevance batch settings", () => {
+  assert.throws(() => selectDailyCandidateBatch([{ name: "one" }], 0, 0), /batchSize/);
+  assert.throws(() => selectDailyCandidateBatch([{ name: "one" }], 1, -1), /utcDayIndex/);
 });
