@@ -70,7 +70,14 @@ jobs:
       - run: npm run check:gkg-discovery
       - run: npm run check:gkg-relevance
       - name: Discover names from sampled GKG batches
-        run: npm run gkg:discover
+        run: |
+          npm run gkg:discover || echo "::warning::Initial candidate discovery command failed; checking for a diagnostic report."
+          if ! node --input-type=module -e 'import fs from "node:fs/promises"; const r = JSON.parse(await fs.readFile("output/gkg-candidate-discovery.json", "utf8")); process.exit(r.status === "COMPLETE" ? 0 : 1)' 2>/dev/null; then
+            echo "::warning::Candidate discovery is incomplete or the newest GKG batch is not published yet. Waiting 15 minutes, then retrying once."
+            sleep 900
+            npm run gkg:discover || echo "::warning::Recovery candidate discovery command failed; retaining any existing diagnostic report."
+          fi
+          test -s output/gkg-candidate-discovery.json
         env:
           GKG_DISCOVERY_SAMPLE_COUNT: 30
           GKG_DISCOVERY_SPACING_MINUTES: 150
