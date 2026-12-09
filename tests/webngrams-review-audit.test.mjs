@@ -56,3 +56,40 @@ test("exports a usable CSV with blank human assessment fields and a concise Mark
 test("rejects snapshots without candidate results", () => {
   assert.throws(() => createWebNgramsReviewAudit({ results: [] }), /no candidate results/);
 });
+
+test("flags possible syndicated copies when long URL paths and context snippets match across hosts", () => {
+  const data = snapshot();
+  const context = 'Full list of nominees. Taylor Swift is "blown away" after earning her latest Golden Globe';
+  const path = "/content/2026-12-08-taylor-swift-reacts-to-golden-globe-nomination-blown-away/";
+  data.results[0].uniqueArticles = 3;
+  data.results[0].evidence = [
+    { url: "https://magic107.iheart.com" + path, lang: "en", matchType: "multiword_phrase", aliasMatches: ["Taylor Swift"], context },
+    { url: "https://z107fm.iheart.com" + path, lang: "en", matchType: "multiword_phrase", aliasMatches: ["Taylor Swift"], context },
+    { url: "https://independent.example/story-with-a-different-slug", lang: "en", matchType: "multiword_phrase", aliasMatches: ["Taylor Swift"], context: "An unrelated article with a sufficiently long context snippet." }
+  ];
+
+  const audit = createWebNgramsReviewAudit(data);
+  const candidate = audit.candidates[0];
+  assert.equal(audit.schemaVersion, 2);
+  assert.equal(candidate.possibleSyndicationClusters.length, 1);
+  assert.equal(candidate.possibleSyndicationClusters[0].copyCount, 2);
+  assert.equal(candidate.possibleSyndicationClusters[0].hostCount, 2);
+  assert.equal(candidate.possibleSyndicatedEvidenceCopies, 1);
+  assert.equal(candidate.evidence[0].possibleSyndicationCluster, "S1");
+  assert.equal(candidate.evidence[1].possibleSyndicationCluster, "S1");
+  assert.equal(candidate.evidence[2].possibleSyndicationCluster, null);
+  assert.ok(candidate.qualityFlags.includes("possible_syndicated_evidence_detected"));
+  assert.equal(audit.summary.possibleSyndicationClusters, 1);
+  assert.equal(audit.summary.possibleSyndicatedEvidenceCopies, 1);
+});
+
+test("does not flag same-path copies when context snippets differ", () => {
+  const data = snapshot();
+  const path = "/content/2026-12-08-example-person-story-with-distinctive-slug/";
+  data.results[0].evidence = [
+    { url: "https://one.example" + path, context: "A first substantial article context snippet about Example Person." },
+    { url: "https://two.example" + path, context: "A completely different substantial context snippet about another subject." }
+  ];
+  const audit = createWebNgramsReviewAudit(data);
+  assert.equal(audit.candidates[0].possibleSyndicationClusters.length, 0);
+});
