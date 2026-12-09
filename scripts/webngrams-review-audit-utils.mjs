@@ -34,12 +34,12 @@ function share(count, total) {
 function possibleSyndicationKey(item) {
   let parsed;
   try { parsed = new URL(item.url); } catch { return null; }
-  const path = parsed.pathname.replace(/\\/+$/,"").toLowerCase();
+  const path = parsed.pathname.replace(/\/+$/, "").toLowerCase();
   const lastSegment = path.split("/").filter(Boolean).at(-1) ?? "";
   const context = String(item.context ?? "")
     .normalize("NFKC")
     .toLowerCase()
-    .replace(/\\s+/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
   // Require a distinctive article slug and a substantial identical context snippet.
   // This deliberately favors precision over catching every syndicated copy.
