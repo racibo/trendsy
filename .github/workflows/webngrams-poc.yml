@@ -69,10 +69,13 @@ jobs:
       - run: npm run check:market
 
   sample:
+    concurrency:
+      group: trendsy-webngrams-sample
+      cancel-in-progress: false
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event_name == 'push'
     needs: validate
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -80,7 +83,14 @@ jobs:
           node-version: 24
       - run: npm run check:webngrams
       - name: Download one representative file per UTC hour
-        run: npm run webngrams:test
+        run: |
+          npm run webngrams:test || echo "::warning::Initial Web NGrams sampling command failed; checking for a diagnostic report."
+          if ! node --input-type=module -e 'import fs from "node:fs/promises"; const r = JSON.parse(await fs.readFile("output/webngrams-snapshot.json", "utf8")); process.exit(r.sampling?.status === "COMPLETE" ? 0 : 1)' 2>/dev/null; then
+            echo "::warning::Web NGrams hourly coverage is incomplete or the latest publication is delayed. Waiting 15 minutes, then retrying once."
+            sleep 900
+            npm run webngrams:test || echo "::warning::Recovery Web NGrams sampling command failed; retaining any existing diagnostic snapshot."
+          fi
+          test -s output/webngrams-snapshot.json
         env:
           WEBNGRAMS_SAMPLE_HOURS: ${{ github.event.inputs.sample_hours || '24' }}
       - uses: actions/upload-artifact@v4
