@@ -325,14 +325,14 @@
   },
   {
     "date": "2026-12-09",
-    "startedAt": "2026-12-09T17:12:15.126Z",
-    "completedAt": "2026-12-09T17:13:34.054Z",
+    "startedAt": "2026-12-09T22:16:08.783Z",
+    "completedAt": "2026-12-09T22:18:25.568Z",
     "status": "COMPLETE",
     "requestedSamples": 10,
     "completeSamples": 10,
-    "weightedMatchRate": 0.9139,
-    "meanMatchRate": 0.9105,
-    "totalGkgUniqueUrls": 11323,
-    "totalMatchedUrls": 10348
+    "weightedMatchRate": 0.9029,
+    "meanMatchRate": 0.9032,
+    "totalGkgUniqueUrls": 11819,
+    "totalMatchedUrls": 10671
   }
 ]
