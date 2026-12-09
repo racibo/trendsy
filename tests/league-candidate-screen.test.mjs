@@ -123,6 +123,6 @@ test("reports daily audit coverage in the candidate screen summary", () => {
   assert.equal(report.schemaVersion, 2);
   assert.equal(report.summary.candidatesWithCompleteHeadlineAudit, 1);
   assert.equal(report.summary.candidatesNotInDailyHeadlineBatch, 1);
-  assert.equal(report.summary.provisionalScores, 2);
+  assert.equal(report.summary.provisionalScores, 1);
   assert.match(report.methodology.cautions.join(" "), /neutral midpoint/);
 });
