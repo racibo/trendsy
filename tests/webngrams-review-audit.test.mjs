@@ -36,6 +36,9 @@ test("builds a review worksheet with sample-only source concentration diagnostic
   assert.equal(candidate.topDomain, "example.com");
   assert.equal(candidate.topDomainShare, 0.75);
   assert.equal(candidate.topThreeDomainShare, 1);
+  assert.equal(candidate.publisherFamilyCount, 2);
+  assert.equal(candidate.topPublisherFamily, "example.com");
+  assert.equal(candidate.topPublisherFamilyShare, 0.75);
   assert.ok(candidate.qualityFlags.includes("evidence_sample_concentrated_in_one_domain"));
   assert.equal(candidate.evidence[0].relevanceAssessment, "");
   assert.equal(candidate.evidence[0].entityResolutionAssessment, "");
@@ -46,10 +49,11 @@ test("exports a usable CSV with blank human assessment fields and a concise Mark
   const audit = createWebNgramsReviewAudit(snapshot());
   const csv = toReviewCsv(audit);
   const markdown = toReviewMarkdown(audit);
-  assert.match(csv, /relevance_assessment,entity_resolution_assessment,notes/);
+  assert.match(csv, /publisher_family,possible_syndication_cluster,relevance_assessment/);
   assert.match(csv, /Example Person/);
   assert.match(markdown, /Candidate diagnostics/);
-  assert.match(markdown, /Top domain share/);
+  assert.match(markdown, /Top host share/);
+  assert.match(markdown, /Top family share/);
   assert.match(markdown, /not a validated popularity index/);
 });
 
@@ -70,7 +74,7 @@ test("flags possible syndicated copies when long URL paths and context snippets 
 
   const audit = createWebNgramsReviewAudit(data);
   const candidate = audit.candidates[0];
-  assert.equal(audit.schemaVersion, 2);
+  assert.equal(audit.schemaVersion, 3);
   assert.equal(candidate.possibleSyndicationClusters.length, 1);
   assert.equal(candidate.possibleSyndicationClusters[0].copyCount, 2);
   assert.equal(candidate.possibleSyndicationClusters[0].hostCount, 2);
@@ -93,3 +97,27 @@ test("does not flag same-path copies when context snippets differ", () => {
   const audit = createWebNgramsReviewAudit(data);
   assert.equal(audit.candidates[0].possibleSyndicationClusters.length, 0);
 });
+
+test("groups subdomains into approximate publisher families without merging separate country domains", () => {
+  const data = snapshot();
+  const context = "A sufficiently long context snippet for publisher family grouping.";
+  data.results[0].evidence = [
+    { url: "https://magic107.iheart.com/content/story-with-a-long-distinctive-slug", context },
+    { url: "https://z107fm.iheart.com/content/story-with-a-long-distinctive-slug", context },
+    { url: "https://www.northwaleschronicle.co.uk/news/story-with-a-long-distinctive-slug", context },
+    { url: "https://www.thenorthernecho.co.uk/news/story-with-a-long-distinctive-slug", context }
+  ];
+
+  const audit = createWebNgramsReviewAudit(data);
+  const candidate = audit.candidates[0];
+  assert.equal(candidate.domainCount, 4);
+  assert.equal(candidate.publisherFamilyCount, 3);
+  assert.equal(candidate.publisherFamilyCounts["iheart.com"], 2);
+  assert.equal(candidate.publisherFamilyCounts["northwaleschronicle.co.uk"], 1);
+  assert.equal(candidate.publisherFamilyCounts["thenorthernecho.co.uk"], 1);
+  assert.equal(candidate.topPublisherFamily, "iheart.com");
+  assert.equal(candidate.topPublisherFamilyShare, 0.5);
+  assert.ok(candidate.qualityFlags.includes("evidence_sample_concentrated_in_one_publisher_family"));
+  assert.match(audit.interpretation.publisherFamilyHeuristic, /not a full Public Suffix List/);
+});
+
