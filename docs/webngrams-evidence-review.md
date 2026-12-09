@@ -19,3 +19,9 @@ The worksheet reports unique evidence URLs, domains, language counts, match meth
 Each CSV evidence row has blank fields for a human relevance assessment, entity-resolution assessment and notes. The Web NGrams feed provides context snippets and URLs, not verified headlines or full article bodies; reviewers should open the linked article when a snippet is insufficient.
 
 No candidate receives an automatic quality label, league score, price, promotion or exclusion. This worksheet is intended to make the next manual validation step concrete and repeatable.
+
+## Possible syndication diagnostics
+
+The worksheet also groups *possible* syndicated copies when two or more different hosts expose the same distinctive article URL path and the same normalized context snippet. Each evidence row receives a cluster ID, and the candidate summary reports the number of clusters and additional copies in the retained sample.
+
+This is deliberately conservative. It is not proof that full article bodies are identical, that hosts have common ownership, or that different hosts are independent publishers. It only flags evidence that deserves manual review. These clusters do not reduce raw mention counts, unique-article counts, candidate scores, league points or prices.
