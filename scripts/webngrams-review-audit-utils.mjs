@@ -208,7 +208,7 @@ export function createWebNgramsReviewAudit(snapshot) {
     },
     interpretation: {
       purpose: "Manual evidence review only; no popularity score, candidate ranking, or automatic exclusion.",
-      limitation: "Domain and language concentration describe only the capped evidence sample, not all matching articles or the full GDELT source population.",
+      limitation: "Host, publisher-family and language concentration describe only the capped evidence sample, not all matching articles or the full GDELT source population.",
       headlineAvailability: "Web NGrams evidence contains surrounding text snippets and URLs, not a verified article headline or full article body.",
       syndicationHeuristic: "Possible syndication clusters require the same distinctive URL path and normalized context snippet on at least two different hosts. This is a conservative review signal, not proof of identical full text or independent publisher ownership; it does not alter article or mention counts.",
       publisherFamilyHeuristic: "Publisher families approximate registrable domains using a small common multi-label public-suffix list. This groups subdomains such as local.iheart.com under iheart.com, but is not a full Public Suffix List and does not prove common ownership or editorial independence."
