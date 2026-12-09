@@ -2,6 +2,8 @@ name: GKG ALLNAMES candidate discovery audit
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "45 8 * * *"
   push:
     branches:
       - main
@@ -56,7 +58,7 @@ jobs:
     concurrency:
       group: trendsy-gkg-candidate-relevance-audit
       cancel-in-progress: false
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event_name == 'schedule'
     needs: validate
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -85,12 +87,25 @@ jobs:
       - name: Publish discovery summary
         if: always() && hashFiles('output/gkg-candidate-discovery.md') != ''
         run: cat output/gkg-candidate-discovery.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Stop if GKG candidate discovery is incomplete
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs/promises";
+          const report = JSON.parse(await fs.readFile("output/gkg-candidate-discovery.json", "utf8"));
+          if (report.status !== "COMPLETE") {
+            console.error(`Candidate discovery is ${report.status}: ${report.summary.completeSamples}/${report.requestedSamples} GKG batches.`);
+            process.exit(1);
+          }
+          NODE
       - name: Audit article relevance using GDELT DOC headlines
         run: npm run gkg:relevance
         env:
           GKG_RELEVANCE_TIMESPAN: 3days
           GKG_RELEVANCE_MAX_RECORDS: 20
           GKG_RELEVANCE_MAX_CANDIDATES: 16
+          GKG_RELEVANCE_BATCH_SIZE: 4
+          GKG_RELEVANCE_MIN_REQUEST_INTERVAL_MS: 60000
+          GKG_RELEVANCE_MAX_ATTEMPTS: 3
       - name: Screen candidates for league review
         run: npm run league:screen
       - uses: actions/upload-artifact@v4
@@ -105,6 +120,16 @@ jobs:
             output/league-candidate-screen.md
           if-no-files-found: error
           retention-days: 30
+      - name: Fail if headline audit is incomplete
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs/promises";
+          const report = JSON.parse(await fs.readFile("output/gkg-article-relevance.json", "utf8"));
+          if (report.status !== "COMPLETE") {
+            console.error(`Headline audit is ${report.status}: ${report.summary.successfulQueries}/${report.summary.requestedQueries} queries succeeded.`);
+            process.exit(1);
+          }
+          NODE
       - name: Publish discovery summary
         if: always() && hashFiles('output/gkg-candidate-discovery.md') != ''
         run: cat output/gkg-candidate-discovery.md >> "$GITHUB_STEP_SUMMARY"
