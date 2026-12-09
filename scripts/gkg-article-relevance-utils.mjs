@@ -79,3 +79,27 @@ export function summarizeArticleResults(candidateName, evidenceUrls, exactArticl
     }
   };
 }
+
+export function selectDailyCandidateBatch(candidates, batchSize = 4, utcDayIndex = Math.floor(Date.now() / 86_400_000)) {
+  const rows = Array.isArray(candidates) ? candidates : [];
+  if (!rows.length) {
+    return { candidates: [], batchSize: 0, batchIndex: 0, batchCount: 0, startIndex: 0 };
+  }
+  if (!Number.isInteger(batchSize) || batchSize < 1) {
+    throw new Error("batchSize must be a positive integer.");
+  }
+  if (!Number.isInteger(utcDayIndex) || utcDayIndex < 0) {
+    throw new Error("utcDayIndex must be a non-negative integer.");
+  }
+  const size = Math.min(batchSize, rows.length);
+  const batchCount = Math.ceil(rows.length / size);
+  const batchIndex = utcDayIndex % batchCount;
+  const startIndex = batchIndex * size;
+  return {
+    candidates: rows.slice(startIndex, startIndex + size),
+    batchSize: size,
+    batchIndex,
+    batchCount,
+    startIndex
+  };
+}
