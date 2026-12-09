@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { buildRelevanceQueries, normalizeArticleUrl, summarizeArticleResults } from "./gkg-article-relevance-utils.mjs";
+import { buildRelevanceQueries, normalizeArticleUrl, summarizeArticleResults, selectDailyCandidateBatch } from "./gkg-article-relevance-utils.mjs";
 
 const API = "https://api.gdeltproject.org/api/v2/doc/doc";
 const INPUT = path.resolve("output/gkg-candidate-discovery.json");
@@ -8,8 +8,9 @@ const OUTPUT_DIR = path.resolve("output");
 const TIMESPAN = process.env.GKG_RELEVANCE_TIMESPAN ?? "3days";
 const MAX_RECORDS = Math.min(50, Math.max(1, Number(process.env.GKG_RELEVANCE_MAX_RECORDS ?? 20)));
 const MAX_CANDIDATES = Math.min(40, Math.max(1, Number(process.env.GKG_RELEVANCE_MAX_CANDIDATES ?? 16)));
-const MIN_REQUEST_INTERVAL_MS = 20_000; // Keep requests serialized; retry backoff below handles provider throttling.
-const MAX_ATTEMPTS = 5;
+const RELEVANCE_BATCH_SIZE = Math.max(1, Number(process.env.GKG_RELEVANCE_BATCH_SIZE ?? 4));
+const MIN_REQUEST_INTERVAL_MS = Math.max(10_000, Number(process.env.GKG_RELEVANCE_MIN_REQUEST_INTERVAL_MS ?? 60_000));
+const MAX_ATTEMPTS = Math.min(5, Math.max(1, Number(process.env.GKG_RELEVANCE_MAX_ATTEMPTS ?? 3)));
 const USER_AGENT = "Trendsy-GKG-Article-Relevance-Audit/1.0 (research prototype)";
 let lastRequestStartedAt = 0;
 
@@ -93,6 +94,10 @@ function renderMarkdown(report) {
     "",
     "- Generated: " + report.generatedAt,
     "- Source: GDELT DOC 2.0 Article List API (" + report.timespan + ")",
+    "- Audit status: " + report.status,
+    "- Candidate pool size: " + report.candidatePoolSize,
+    "- Daily batch: " + (report.batch.index + 1) + "/" + report.batch.count + " (" + report.batch.size + " candidates)",
+    "- API queries completed: " + report.summary.successfulQueries + "/" + report.summary.requestedQueries,
     "- Candidates reviewed: " + report.summary.candidates,
     "- Successful candidate lookups: " + report.summary.successfulCandidates,
     "- Failed candidate lookups: " + report.summary.failedCandidates,
@@ -171,7 +176,11 @@ for (const candidate of sample) {
   if (selected.size >= MAX_CANDIDATES) break;
   selected.set(candidate.normalizedName, candidate);
 }
-for (const candidate of selected.values()) {
+const candidatePool = [...selected.values()];
+const utcDayIndex = Math.floor(Date.now() / 86_400_000);
+const batch = selectDailyCandidateBatch(candidatePool, RELEVANCE_BATCH_SIZE, utcDayIndex);
+console.log(`Daily relevance batch ${batch.batchIndex + 1}/${batch.batchCount}: ${batch.candidates.length} of ${candidatePool.length} candidates`);
+for (const candidate of batch.candidates) {
   const queries = buildRelevanceQueries(candidate.name);
   console.log("Checking " + candidate.name);
   const exact = await fetchArticles(queries.exactPhrase);
@@ -219,16 +228,25 @@ const countBy = (field) => Object.entries(uniqueArticles.reduce((counts, item) =
   return counts;
 }, {})).sort((a, b) => b[1] - a[1]).slice(0, 15).map(([label, count]) => ({ label, count }));
 const crossCandidateSharedUrlCount = [...urlsByCandidate.values()].filter(names => names.size > 1).length;
+const requestedQueries = candidates.length * 2;
+const failedQueries = candidates.reduce((sum, item) => sum + (item.exactPhrase.status === "ok" ? 0 : 1) + (item.repeat2.status === "ok" ? 0 : 1), 0);
+const successfulQueries = requestedQueries - failedQueries;
 const report = {
   schemaVersion: 1,
   source: "GDELT DOC 2.0 API — artlist",
   generatedAt: new Date().toISOString(),
   timespan: TIMESPAN,
   maxRecordsPerQuery: MAX_RECORDS,
+  status: failedQueries === 0 && candidates.length > 0 ? "COMPLETE" : "PARTIAL",
   requestedCandidates: candidates.length,
+  candidatePoolSize: candidatePool.length,
   candidateLimit: MAX_CANDIDATES,
-  requestedQueries: candidates.length * 2,
+  requestedQueries,
+  batch: { size: batch.batchSize, index: batch.batchIndex, count: batch.batchCount, startIndex: batch.startIndex, utcDayIndex },
   summary: {
+    requestedQueries,
+    successfulQueries,
+    failedQueries,
     candidates: candidates.length,
     successfulCandidates: candidates.filter(item => item.exactPhrase.status === "ok" || item.repeat2.status === "ok").length,
     failedCandidates: candidates.filter(item => item.exactPhrase.status !== "ok" && item.repeat2.status !== "ok").length,
@@ -250,4 +268,4 @@ const report = {
 await fs.mkdir(OUTPUT_DIR, { recursive: true });
 await fs.writeFile(path.join(OUTPUT_DIR, "gkg-article-relevance.json"), JSON.stringify(report, null, 2) + "\n");
 await fs.writeFile(path.join(OUTPUT_DIR, "gkg-article-relevance.md"), renderMarkdown(report));
-console.log(JSON.stringify({ summary: report.summary, json: "output/gkg-article-relevance.json", markdown: "output/gkg-article-relevance.md" }, null, 2));
+console.log(JSON.stringify({ status: report.status, batch: report.batch, summary: report.summary, json: "output/gkg-article-relevance.json", markdown: "output/gkg-article-relevance.md" }, null, 2));
