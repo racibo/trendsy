@@ -61,7 +61,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event_name == 'schedule'
     needs: validate
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -105,7 +105,14 @@ jobs:
           }
           NODE
       - name: Audit article relevance using GDELT DOC headlines
-        run: npm run gkg:relevance
+        run: |
+          npm run gkg:relevance || echo "::warning::Initial GDELT headline audit command failed; checking for a diagnostic report."
+          if ! node --input-type=module -e 'import fs from "node:fs/promises"; const r = JSON.parse(await fs.readFile("output/gkg-article-relevance.json", "utf8")); process.exit(r.status === "COMPLETE" ? 0 : 1)' 2>/dev/null; then
+            echo "::warning::GDELT headline audit is incomplete or rate-limited. Waiting 15 minutes, then retrying the same UTC-day candidate batch once."
+            sleep 900
+            npm run gkg:relevance || echo "::warning::Recovery GDELT headline audit command failed; retaining any existing diagnostic report."
+          fi
+          test -s output/gkg-article-relevance.json
         env:
           GKG_RELEVANCE_TIMESPAN: 3days
           GKG_RELEVANCE_MAX_RECORDS: 20
