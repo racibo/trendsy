@@ -1,17 +1,5 @@
 [
   {
-    "date": "2026-11-12",
-    "startedAt": "2026-11-12T21:18:26.172Z",
-    "completedAt": "2026-11-12T21:20:29.718Z",
-    "status": "PARTIAL",
-    "requestedSamples": 10,
-    "completeSamples": 9,
-    "weightedMatchRate": 0.9159,
-    "meanMatchRate": 0.9158,
-    "totalGkgUniqueUrls": 10131,
-    "totalMatchedUrls": 9279
-  },
-  {
     "date": "2026-11-13",
     "startedAt": "2026-11-13T11:24:28.087Z",
     "completedAt": "2026-11-13T11:25:53.548Z",
@@ -358,5 +346,17 @@
     "meanMatchRate": 0.9098,
     "totalGkgUniqueUrls": 7488,
     "totalMatchedUrls": 6814
+  },
+  {
+    "date": "2026-12-13",
+    "startedAt": "2026-12-13T18:15:16.550Z",
+    "completedAt": "2026-12-13T18:16:14.154Z",
+    "status": "COMPLETE",
+    "requestedSamples": 10,
+    "completeSamples": 10,
+    "weightedMatchRate": 0.9101,
+    "meanMatchRate": 0.906,
+    "totalGkgUniqueUrls": 5270,
+    "totalMatchedUrls": 4796
   }
 ]
