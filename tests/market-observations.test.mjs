@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { validateDailySnapshot } from "../scripts/market-observations.mjs";
 import { publishObservations } from "../scripts/publish-market-observations.mjs";
 import { listDates } from "../scripts/backfill-market-observations.mjs";
+import { resolveArchiveDate } from "../scripts/publish-market-observations.mjs";
 
 const base = {
   date: "2026-11-14",
@@ -96,4 +97,19 @@ test("lists every UTC archive date in an inclusive backfill range", () => {
 test("rejects invalid or reversed backfill date ranges", () => {
   assert.throws(() => listDates("2026-02-30", "2026-03-01"), /valid start and end dates/);
   assert.throws(() => listDates("2026-11-12", "2026-11-09"), /must not be after/);
+});
+
+
+test("uses the latest UTC archive date instead of the current wall-clock date", () => {
+  assert.equal(resolveArchiveDate(null, [
+    "webngrams-2026-12-11.json",
+    "webngrams-2026-12-13.json",
+    "webngrams-2026-12-12.json",
+    "notes.txt"
+  ]), "2026-12-13");
+});
+
+test("honors an explicit archive date and rejects missing archives", () => {
+  assert.equal(resolveArchiveDate("2026-12-11", []), "2026-12-11");
+  assert.throws(() => resolveArchiveDate(null, ["notes.txt"]), /No daily Web NGrams archive/);
 });
