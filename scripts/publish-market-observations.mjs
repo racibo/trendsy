@@ -53,12 +53,28 @@ export async function publishObservations({ baseUrl, secretKey, rows, fetchImpl 
   return confirmedRows.length;
 }
 
+export function resolveArchiveDate(requestedDate, filenames) {
+  if (requestedDate) {
+    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(requestedDate)) throw new Error("Pass date as YYYY-MM-DD.");
+    return requestedDate;
+  }
+  const dates = filenames
+    .map(name => name.match(/^webngrams-(\\d{4}-\\d{2}-\\d{2})\\.json$/)?.[1])
+    .filter(Boolean)
+    .sort()
+    .reverse();
+  if (!dates.length) throw new Error("No daily Web NGrams archive found in data/history.");
+  return dates[0];
+}
+
 async function main() {
   const baseUrl = process.env.SUPABASE_URL ?? "";
   const secretKey = process.env.SUPABASE_SECRET_KEY ?? "";
-  const date = process.argv[2] ?? new Date().toISOString().slice(0, 10);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("Pass date as YYYY-MM-DD.");
-  const input = path.resolve("data/history", "webngrams-" + date + ".json");
+  const historyDir = path.resolve("data/history");
+  const requestedDate = process.argv[2] ?? null;
+  const date = resolveArchiveDate(requestedDate, await fs.readdir(historyDir));
+  if (!requestedDate) console.log("Using latest archived sample date " + date + " (not the current wall-clock date).");
+  const input = path.join(historyDir, "webngrams-" + date + ".json");
   const snapshot = JSON.parse(await fs.readFile(input, "utf8"));
   const rows = validateDailySnapshot(snapshot);
   const confirmed = await publishObservations({ baseUrl, secretKey, rows });
