@@ -118,8 +118,8 @@ jobs:
           GKG_RELEVANCE_MAX_RECORDS: 20
           GKG_RELEVANCE_MAX_CANDIDATES: 16
           GKG_RELEVANCE_BATCH_SIZE: 4
-          GKG_RELEVANCE_MIN_REQUEST_INTERVAL_MS: 60000
-          GKG_RELEVANCE_MAX_ATTEMPTS: 3
+          GKG_RELEVANCE_MIN_REQUEST_INTERVAL_MS: 180000
+          GKG_RELEVANCE_MAX_ATTEMPTS: 4
       - name: Screen candidates for league review
         run: npm run league:screen
       - uses: actions/upload-artifact@v4
