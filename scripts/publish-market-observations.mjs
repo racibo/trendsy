@@ -55,11 +55,11 @@ export async function publishObservations({ baseUrl, secretKey, rows, fetchImpl 
 
 export function resolveArchiveDate(requestedDate, filenames) {
   if (requestedDate) {
-    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(requestedDate)) throw new Error("Pass date as YYYY-MM-DD.");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(requestedDate)) throw new Error("Pass date as YYYY-MM-DD.");
     return requestedDate;
   }
   const dates = filenames
-    .map(name => name.match(/^webngrams-(\\d{4}-\\d{2}-\\d{2})\\.json$/)?.[1])
+    .map(name => name.match(/^webngrams-(\d{4}-\d{2}-\d{2})\.json$/)?.[1])
     .filter(Boolean)
     .sort()
     .reverse();
