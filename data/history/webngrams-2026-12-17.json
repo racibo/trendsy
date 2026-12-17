@@ -1,0 +1,1589 @@
+{
+  "schemaVersion": 2,
+  "source": "GDELT Web News NGrams 3.0",
+  "date": "2026-12-17",
+  "generatedAt": "2026-12-17T14:13:27.268Z",
+  "sampling": {
+    "status": "COMPLETE",
+    "sampleHours": 24,
+    "successfulSampleHours": 24,
+    "missingSampleHours": 0,
+    "failedFiles": 0,
+    "coverageStartUtc": "20261216134700",
+    "coverageEndUtc": "20261217120200"
+  },
+  "summary": {
+    "totalCandidates": 12,
+    "candidatesWithMatches": 10,
+    "totalUniqueCandidateArticleMatches": 1551,
+    "totalContextFilteredMatchedRecords": 1728,
+    "totalMultiwordPhraseMatchedRecords": 24504,
+    "candidatesRequiringManualReview": 12,
+    "candidatesWithEvidence": 10,
+    "totalArchivedEvidenceArticles": 99
+  },
+  "evidencePolicy": {
+    "maxArticlesPerCandidate": 25,
+    "selection": "At most one representative article per successful sampled UTC hour; URLs deduplicated.",
+    "note": "Evidence is a review sample, not the complete list of matching articles or a popularity score."
+  },
+  "results": [
+    {
+      "id": "person-donald-trump",
+      "label": "Donald Trump",
+      "category": "global_people",
+      "locale": "global",
+      "matchedRecords": 22835,
+      "uniqueArticles": 1290,
+      "multiwordPhraseMatchedRecords": 22835,
+      "contextFilteredMatchedRecords": 0,
+      "languageCounts": {
+        "en": 10714,
+        "it": 1552,
+        "sl": 63,
+        "pt": 678,
+        "pl": 212,
+        "tr": 404,
+        "sq": 231,
+        "de": 1835,
+        "es": 2855,
+        "hu": 191,
+        "cs": 62,
+        "so": 14,
+        "nl": 98,
+        "sk": 56,
+        "vi": 1100,
+        "ro": 707,
+        "ca": 180,
+        "el": 280,
+        "fr": 846,
+        "sv": 66,
+        "da": 73,
+        "hr": 52,
+        "fi": 113,
+        "is": 42,
+        "id": 138,
+        "zh": 24,
+        "ar": 14,
+        "gl": 14,
+        "no": 69,
+        "zh-tw": 44,
+        "sr": 13,
+        "xh": 12,
+        "te": 14,
+        "bs": 28,
+        "mk": 14,
+        "bg": 27
+      },
+      "aliasCounts": {
+        "Donald Trump": 22835
+      },
+      "matchQuality": "multiword_phrase_candidate_review_required",
+      "evidence": [
+        {
+          "url": "https://wflaorlando.iheart.com/content/2026-12-16-trump-offers-to-export-more-computer-chips-to-china/",
+          "domain": "wflaorlando.iheart.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Donald Trump"
+          ],
+          "context": "maintaining a constructive relationship of strategic stability. Chinese state media reports that President Donald Trump",
+          "sampleHour": "2026-12-16T13:00:00.000Z"
+        },
+        {
+          "url": "http://www.southeastasiapost.com/news/279506925/trump-tells-xi-us-policy-toward-taiwan-remains-unchanged",
+          "domain": "www.southeastasiapost.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Donald Trump"
+          ],
+          "context": "cooperation.' (ANI) Miami (Florida) [US], December 16 (ANI): US President Donald Trump reiterated Washington's long-standing",
+          "sampleHour": "2026-12-16T14:00:00.000Z"
+        },
+        {
+          "url": "https://www.naturalnews.com/2026-12-16-trump-threatens-veto-defense-bill-iran-military.html",
+          "domain": "www.naturalnews.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Donald Trump"
+          ],
+          "context": "President Donald Trump threatened to veto the 2027 National Defense Authorization Act (NDAA) if it",
+          "sampleHour": "2026-12-16T15:00:00.000Z"
+        },
+        {
+          "url": "https://www.kurv.com/chinas-xi-jinping-says-donald-trump-told-him-the-us-could-export-more-computing-chips-to-china/",
+          "domain": "www.kurv.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Donald Trump"
+          ],
+          "context": "as saying. U.S. President Donald Trump told Chinese President Xi Jinping at the Group of",
+          "sampleHour": "2026-12-16T16:00:00.000Z"
+        },
+        {
+          "url": "https://www.businessinsurance.com/four-states-sue-american-chinese-ai-giants-seeking-oversight/",
+          "domain": "www.businessinsurance.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Donald Trump"
+          ],
+          "context": "President Donald Trump rejected international oversight of AI at the G20 summit this week. Mr.",
+          "sampleHour": "2026-12-16T17:00:00.000Z"
+        },
+        {
+          "url": "https://www.baltimoresun.com/2026/12/16/wes-moore-maryland-economy/",
+          "domain": "www.baltimoresun.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Donald Trump"
+          ],
+          "context": "tough spot because of Hogan and President Donald Trump, thus implying he has been powerless",
+          "sampleHour": "2026-12-16T18:00:00.000Z"
+        },
+        {
+          "url": "https://indianewengland.com/modi-departs-miami-for-brussels-to-sign-india-eu-free-trade-agreement/",
+          "domain": "indianewengland.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Donald Trump"
+          ],
+          "context": "a meeting between Modi and U.S. President Donald Trump on Monday at Trump National Doral,",
+          "sampleHour": "2026-12-16T19:00:00.000Z"
+        },
+        {
+          "url": "https://lancasteronline.com/news/national/minnesota-waits-to-see-if-the-immigration-officer-charged-in-alex-prettis-death-turns-himself/article_35c96991-01ba-50a6-9027-8a45ea7c2c1f.html",
+          "domain": "lancasteronline.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Donald Trump"
+          ],
+          "context": "refused to extradite the federal officer. But Abbott, a staunch ally of President Donald Trump,",
+          "sampleHour": "2026-12-16T20:00:00.000Z"
+        },
+        {
+          "url": "https://www.aol.co.uk/articles/fifa-revamp-peace-prize-backlash-212430000.html",
+          "domain": "www.aol.co.uk",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Donald Trump"
+          ],
+          "context": "President Donald Trump at last year's World Cup draw. The move came following a meeting",
+          "sampleHour": "2026-12-16T21:00:00.000Z"
+        },
+        {
+          "url": "https://cbs2iowa.com/news/nation-world/maine-democrat-troy-jackson-maintains-image-as-labor-leader-ahead-of-senate-entrance-congress-unions-rrt",
+          "domain": "cbs2iowa.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Donald Trump"
+          ],
+          "context": "Democratic legislation that falls short of the 60-vote threshold, while President Donald Trump wields the",
+          "sampleHour": "2026-12-16T22:00:00.000Z"
+        },
+        {
+          "url": "https://www.nbr.co.nz/morning-brew/template-morning-brew-change-url-20/",
+          "domain": "www.nbr.co.nz",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Donald Trump"
+          ],
+          "context": "favour after US President Donald Trump and Chinese President Xi Jinping agreed to cooperate on",
+          "sampleHour": "2026-12-16T23:00:00.000Z"
+        },
+        {
+          "url": "http://www.sitkasentinel.com/stories/trump-is-in-the-midst-of-a-lengthy-holiday-stay-in-florida-the-white-house-says-its-no-vacation,193674",
+          "domain": "www.sitkasentinel.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Donald Trump"
+          ],
+          "context": "The big G20 summit behind him, President Donald Trump kicks off a long stay at",
+          "sampleHour": "2026-12-17T00:00:00.000Z"
+        },
+        {
+          "url": "https://www.hngn.com/articles/274148/20261216/minnesota-charges-border-patrol-agent-murder-pretti-killing.htm",
+          "domain": "www.hngn.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Donald Trump"
+          ],
+          "context": "own decisions but that President Donald Trump \"lit the fuse.\" Minnesota officials welcomed the charges.",
+          "sampleHour": "2026-12-17T01:00:00.000Z"
+        },
+        {
+          "url": "https://newsradio910wltp.iheart.com/content/2026-12-16-alaska-closes-investigation-into-senate-race/",
+          "domain": "newsradio910wltp.iheart.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Donald Trump"
+          ],
+          "context": "Donald Trump had previously called the race \"rigged\" and supported a lawsuit to block the",
+          "sampleHour": "2026-12-17T02:00:00.000Z"
+        },
+        {
+          "url": "https://www.finanzen.ch/nachrichten/aktien/asian-markets-trade-mixed-1036844728",
+          "domain": "www.finanzen.ch",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Donald Trump"
+          ],
+          "context": "Nasdaq as sentiment improved after US President Donald Trump signaled potential expanded chip exports to",
+          "sampleHour": "2026-12-17T03:00:00.000Z"
+        },
+        {
+          "url": "https://wkzo.com/2026/12/16/trump-says-amazon-microsoft-will-be-allowed-to-sign-white-house-accord/",
+          "domain": "wkzo.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Donald Trump"
+          ],
+          "context": "Christian Martinez and Jasper Ward Dec 16 (Reuters) – US President Donald Trump said on",
+          "sampleHour": "2026-12-17T04:00:00.000Z"
+        },
+        {
+          "url": "https://whbl.com/2026/12/16/trump-considering-red-cross-hq-for-library-museum-or-office-space-washington-post-reports/",
+          "domain": "whbl.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Donald Trump"
+          ],
+          "context": "Don Durfee ​and Tom Hogue) Dec 16 (Reuters) – US President Donald Trump told the",
+          "sampleHour": "2026-12-17T05:00:00.000Z"
+        },
+        {
+          "url": "https://timesofindia.indiatimes.com/technology/tech-news/amazon-and-microsoft-join-white-houses-ai-security-pact-that-openai-anthropic-meta-google-signed-on-day-1-us-government-called-morally-/articleshow/136810737.cms",
+          "domain": "timesofindia.indiatimes.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Donald Trump"
+          ],
+          "context": "of rapid technological change,\" he added.US President Donald Trump also shared a post on Truth",
+          "sampleHour": "2026-12-17T06:00:00.000Z"
+        },
+        {
+          "url": "https://600wrec.iheart.com/content/2026-12-17-trump-vetoes-bill-releasing-more-epstein-files/",
+          "domain": "600wrec.iheart.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Donald Trump"
+          ],
+          "context": "Trump administration to release more documents. President Donald Trump has vetoed a bill that would",
+          "sampleHour": "2026-12-17T07:00:00.000Z"
+        },
+        {
+          "url": "http://www.reflector.com/news/national/trump-vetoes-epstein-files-bill-rejecting-calls-for-transparency-and-daring-congress-to-override/article_ae050225-5f7f-5c53-a957-babbf6141abd.html",
+          "domain": "www.reflector.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Donald Trump"
+          ],
+          "context": "coverage of Jeffrey Epstein at https://apnews.com/hub/jeffrey-epstein. WASHINGTO (AP) — President Donald Trump on Wednesday vetoed",
+          "sampleHour": "2026-12-17T08:00:00.000Z"
+        },
+        {
+          "url": "https://metro.co.uk/2026/12/17/end-year-masons-recognise-sandpaper-shenanigans-croke-queen-katie-29853767/",
+          "domain": "metro.co.uk",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Donald Trump"
+          ],
+          "context": "out of sport so sadly cannot honour Donald Trump. The Mason's Mason is a special",
+          "sampleHour": "2026-12-17T09:00:00.000Z"
+        },
+        {
+          "url": "https://www.enca.com/business/200-mn-nvidia-chips-found-stolen-us-truck-trailers",
+          "domain": "www.enca.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Donald Trump"
+          ],
+          "context": "with a woman alleged to be a Chinese spy. US President Donald Trump, who reportedly",
+          "sampleHour": "2026-12-17T10:00:00.000Z"
+        },
+        {
+          "url": "https://patriotla.iheart.com/content/2026-12-17-trump-vetoes-bill-releasing-more-epstein-files/",
+          "domain": "patriotla.iheart.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Donald Trump"
+          ],
+          "context": "Trump administration to release more documents. President Donald Trump has vetoed a bill that would",
+          "sampleHour": "2026-12-17T11:00:00.000Z"
+        },
+        {
+          "url": "https://www.nbcconnecticut.com/news/national-international/israels-new-government-reverses-some-netanyahu-policies/3806656/",
+          "domain": "www.nbcconnecticut.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Donald Trump"
+          ],
+          "context": "The Gaza ceasefire plan brokered by President Donald Trump calls for Israel to gradually withdraw",
+          "sampleHour": "2026-12-17T12:00:00.000Z"
+        }
+      ],
+      "evidenceCount": 24,
+      "evidenceDomains": {
+        "wflaorlando.iheart.com": 1,
+        "www.southeastasiapost.com": 1,
+        "www.naturalnews.com": 1,
+        "www.kurv.com": 1,
+        "www.businessinsurance.com": 1,
+        "www.baltimoresun.com": 1,
+        "indianewengland.com": 1,
+        "lancasteronline.com": 1,
+        "www.aol.co.uk": 1,
+        "cbs2iowa.com": 1,
+        "www.nbr.co.nz": 1,
+        "www.sitkasentinel.com": 1,
+        "www.hngn.com": 1,
+        "newsradio910wltp.iheart.com": 1,
+        "www.finanzen.ch": 1,
+        "wkzo.com": 1,
+        "whbl.com": 1,
+        "timesofindia.indiatimes.com": 1,
+        "600wrec.iheart.com": 1,
+        "www.reflector.com": 1,
+        "metro.co.uk": 1,
+        "www.enca.com": 1,
+        "patriotla.iheart.com": 1,
+        "www.nbcconnecticut.com": 1
+      },
+      "evidenceCoverage": 0.0186,
+      "reviewStatus": "manual_review_required",
+      "qualityFlags": [
+        "evidence_is_capped_sample_not_full_article_list"
+      ]
+    },
+    {
+      "id": "person-taylor-swift",
+      "label": "Taylor Swift",
+      "category": "global_people",
+      "locale": "global",
+      "matchedRecords": 1558,
+      "uniqueArticles": 105,
+      "multiwordPhraseMatchedRecords": 1558,
+      "contextFilteredMatchedRecords": 0,
+      "languageCounts": {
+        "en": 1489,
+        "it": 28,
+        "el": 14,
+        "es": 27
+      },
+      "aliasCounts": {
+        "Taylor Swift": 1558
+      },
+      "matchQuality": "multiword_phrase_candidate_review_required",
+      "evidence": [
+        {
+          "url": "https://www.ibtimes.com.au/odyssey-leads-oscars-shortlists-1880651",
+          "domain": "www.ibtimes.com.au",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Taylor Swift"
+          ],
+          "context": "includes 15 entries. Taylor Swift advanced with \"I Knew It, I Knew You,\" written for",
+          "sampleHour": "2026-12-16T13:00:00.000Z"
+        },
+        {
+          "url": "https://www.ilpost.it/2026/12/16/migliori-dischi-2026/",
+          "domain": "www.ilpost.it",
+          "lang": "it",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Taylor Swift"
+          ],
+          "context": "ha collaborato con Taylor Swift, SZA, i Killers e molti altri. Ha 32 anni, è",
+          "sampleHour": "2026-12-16T14:00:00.000Z"
+        },
+        {
+          "url": "https://timesofindia.indiatimes.com/entertainment/english/hollywood/news/inside-taylor-swifts-nashville-bedroom-a-look-at-her-dusty-rose-cream-and-vintage-inspired-decor/articleshow/136787039.cms",
+          "domain": "timesofindia.indiatimes.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Taylor Swift"
+          ],
+          "context": "colour, shape and texture. What has Taylor Swift said about her home decor? While the",
+          "sampleHour": "2026-12-16T15:00:00.000Z"
+        },
+        {
+          "url": "https://www.newsbomb.gr/media-agb/story/1783647/spotify-wrapped-2026-poios-einai-o-kallitexnis-pou-kseperase-akomi-kai-tin-apolyti-star-anna-vissi",
+          "domain": "www.newsbomb.gr",
+          "lang": "el",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Taylor Swift"
+          ],
+          "context": "παγκόσμιας pop, την Taylor Swift και την Ariana Grande. Τα φετινά αποτελέσματα αποτυπώνουν ένα μουσικό",
+          "sampleHour": "2026-12-16T16:00:00.000Z"
+        },
+        {
+          "url": "https://www.dailyfreeman.com/2026/12/16/top-albums-2026/",
+          "domain": "www.dailyfreeman.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Taylor Swift"
+          ],
+          "context": "echoes of a low-key Taylor Swift hook. \"ARIRANG\" is stuffed with bilingual bangers and avant-garde",
+          "sampleHour": "2026-12-16T18:00:00.000Z"
+        },
+        {
+          "url": "https://www.mendocinobeacon.com/2026/12/16/top-albums-2026/",
+          "domain": "www.mendocinobeacon.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Taylor Swift"
+          ],
+          "context": "echoes of a low-key Taylor Swift hook. \"ARIRANG\" is stuffed with bilingual bangers and avant-garde",
+          "sampleHour": "2026-12-16T19:00:00.000Z"
+        },
+        {
+          "url": "https://953bull.iheart.com/content/2026-12-16-these-hit-country-songs-are-turning-10-years-old-in-2027/",
+          "domain": "953bull.iheart.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Taylor Swift"
+          ],
+          "context": "Little Big Town, written by Taylor Swift \"Every Little Thing,\" by Carly Pearce \"Unforgettable,\" by",
+          "sampleHour": "2026-12-17T00:00:00.000Z"
+        },
+        {
+          "url": "https://102ktra.iheart.com/content/2026-12-16-these-hit-country-songs-are-turning-10-years-old-in-2027/",
+          "domain": "102ktra.iheart.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Taylor Swift"
+          ],
+          "context": "Little Big Town, written by Taylor Swift \"Every Little Thing,\" by Carly Pearce \"Unforgettable,\" by",
+          "sampleHour": "2026-12-17T01:00:00.000Z"
+        },
+        {
+          "url": "https://b1047.iheart.com/content/2026-12-16-riley-green-reacts-to-ella-langleys-record-breaking-rise/",
+          "domain": "b1047.iheart.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Taylor Swift"
+          ],
+          "context": "and 1981), Reba McEntire (1986), Shania Twain (1999), The Chicks (2000), Taylor Swift (2009 and",
+          "sampleHour": "2026-12-17T02:00:00.000Z"
+        },
+        {
+          "url": "https://955thebull.iheart.com/content/2026-12-16-these-hit-country-songs-are-turning-10-years-old-in-2027/",
+          "domain": "955thebull.iheart.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Taylor Swift"
+          ],
+          "context": "Little Big Town, written by Taylor Swift \"Every Little Thing,\" by Carly Pearce \"Unforgettable,\" by",
+          "sampleHour": "2026-12-17T03:00:00.000Z"
+        },
+        {
+          "url": "https://buckeyecountry943.iheart.com/content/2026-12-16-these-hit-country-songs-are-turning-10-years-old-in-2027/",
+          "domain": "buckeyecountry943.iheart.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Taylor Swift"
+          ],
+          "context": "Little Big Town, written by Taylor Swift \"Every Little Thing,\" by Carly Pearce \"Unforgettable,\" by",
+          "sampleHour": "2026-12-17T04:00:00.000Z"
+        },
+        {
+          "url": "https://www.khqa.com/news/nation-world/house-approves-short-term-extension-of-divisive-national-security-surveillance-measure/article_8a85a6c7-116a-5ae0-be99-24a1354afb2a.html",
+          "domain": "www.khqa.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Taylor Swift"
+          ],
+          "context": "a Taylor Swift concert in Vienna in 2024 that was disrupted by law enforcement, and",
+          "sampleHour": "2026-12-17T05:00:00.000Z"
+        },
+        {
+          "url": "https://www.yahoo.com/news/politics/articles/house-approves-short-term-extension-033248131.html",
+          "domain": "www.yahoo.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Taylor Swift"
+          ],
+          "context": "a Taylor Swift concert in Vienna in 2024 that was disrupted by law enforcement, and",
+          "sampleHour": "2026-12-17T06:00:00.000Z"
+        },
+        {
+          "url": "https://www.winnipegfreepress.com/arts-and-life/entertainment/2026/12/17/fight-to-own-what-we-buy-is-no-game",
+          "domain": "www.winnipegfreepress.com",
+          "lang": "en",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Taylor Swift"
+          ],
+          "context": "year, led by Taylor Swift, according to Forbes. It seems evident that younger generations raised",
+          "sampleHour": "2026-12-17T08:00:00.000Z"
+        },
+        {
+          "url": "https://www.telemundochicago.com/tag/farandula/",
+          "domain": "www.telemundochicago.com",
+          "lang": "es",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Taylor Swift"
+          ],
+          "context": "casa en Nueva York presenta decoraciones de Halloween inspiradas en Taylor Swift, Travis Kelce y",
+          "sampleHour": "2026-12-17T12:00:00.000Z"
+        }
+      ],
+      "evidenceCount": 15,
+      "evidenceDomains": {
+        "www.ibtimes.com.au": 1,
+        "www.ilpost.it": 1,
+        "timesofindia.indiatimes.com": 1,
+        "www.newsbomb.gr": 1,
+        "www.dailyfreeman.com": 1,
+        "www.mendocinobeacon.com": 1,
+        "953bull.iheart.com": 1,
+        "102ktra.iheart.com": 1,
+        "b1047.iheart.com": 1,
+        "955thebull.iheart.com": 1,
+        "buckeyecountry943.iheart.com": 1,
+        "www.khqa.com": 1,
+        "www.yahoo.com": 1,
+        "www.winnipegfreepress.com": 1,
+        "www.telemundochicago.com": 1
+      },
+      "evidenceCoverage": 0.1429,
+      "reviewStatus": "manual_review_required",
+      "qualityFlags": [
+        "evidence_is_capped_sample_not_full_article_list"
+      ]
+    },
+    {
+      "id": "event-youth-olympics-2026",
+      "label": "2026 Youth Olympic Games",
+      "category": "global_events",
+      "locale": "global",
+      "matchedRecords": 0,
+      "uniqueArticles": 0,
+      "multiwordPhraseMatchedRecords": 0,
+      "contextFilteredMatchedRecords": 0,
+      "languageCounts": {},
+      "aliasCounts": {},
+      "matchQuality": "multiword_phrase_candidate_review_required",
+      "evidence": [],
+      "evidenceCount": 0,
+      "evidenceDomains": {},
+      "evidenceCoverage": 0,
+      "reviewStatus": "manual_review_required",
+      "qualityFlags": [
+        "no_unique_articles_in_sample"
+      ]
+    },
+    {
+      "id": "event-cop31",
+      "label": "COP31 — 2026 UN Climate Change Conference",
+      "category": "global_events",
+      "locale": "global",
+      "matchedRecords": 284,
+      "uniqueArticles": 13,
+      "multiwordPhraseMatchedRecords": 0,
+      "contextFilteredMatchedRecords": 284,
+      "languageCounts": {
+        "en": 259,
+        "it": 12,
+        "es": 13
+      },
+      "aliasCounts": {
+        "COP31": 284,
+        "2026 United Nations Climate Change Conference": 10
+      },
+      "matchQuality": "context_filtered_candidate_review_required",
+      "evidence": [
+        {
+          "url": "https://thesun.ng/cross-river-attracts-5m-global-project-for-20-rural-bridges/",
+          "domain": "thesun.ng",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "COP31"
+          ],
+          "context": "of Understanding with Fika at COP31 in Antalya, Turkey. She said climate change has worsened",
+          "sampleHour": "2026-12-16T13:00:00.000Z"
+        },
+        {
+          "url": "https://allafrica.com/stories/202612160630.html",
+          "domain": "allafrica.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "COP31"
+          ],
+          "context": "outcomes of the UN Climate Change Conference (COP31) held in Antalya, Türkiye, and identify priorities",
+          "sampleHour": "2026-12-16T18:00:00.000Z"
+        },
+        {
+          "url": "http://www.parisguardian.com/news/279500719/china-keeps-global-green-transition-moving-in-a-stalling-climate-fight",
+          "domain": "www.parisguardian.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "COP31"
+          ],
+          "context": "COP31 last month, Simon Stiell, executive secretary of the UN Framework Convention on Climate Change,",
+          "sampleHour": "2026-12-16T21:00:00.000Z"
+        },
+        {
+          "url": "https://foreignpolicy.com/2026/12/11/g20-summit-united-states-trump-agenda-miami/",
+          "domain": "foreignpolicy.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "COP31"
+          ],
+          "context": "global climate talks just failed spectacularly at COP31 in Turkey. Meanwhile, the churn of artificial",
+          "sampleHour": "2026-12-17T00:00:00.000Z"
+        },
+        {
+          "url": "https://islandsbusiness.com/news-break/pif-reflects-on-a-year-of-regional-progress/",
+          "domain": "islandsbusiness.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "COP31"
+          ],
+          "context": "said. COP31 journey Waqa described 2026 as \"an unprecedented opportunity for Pacific climate diplomacy\". He",
+          "sampleHour": "2026-12-17T01:00:00.000Z"
+        },
+        {
+          "url": "https://www.livemint.com/mint-lounge/business-of-life/climate-change-global-warming-health-fitness-11797263713033.html",
+          "domain": "www.livemint.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "COP31"
+          ],
+          "context": "basis ahead of the deadline as well. And while this year's COP31 international climate summit",
+          "sampleHour": "2026-12-17T04:00:00.000Z"
+        },
+        {
+          "url": "https://allafrica.com/stories/202612170019.html",
+          "domain": "allafrica.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "COP31"
+          ],
+          "context": "Following the inconclusive conclusion of COP31 in Antalya, Türkiye, attention is turning to how climate",
+          "sampleHour": "2026-12-17T05:00:00.000Z"
+        },
+        {
+          "url": "https://eturbonews.com/dodo-cop31-antalya-geoffrey-lipman-climate-tourism/",
+          "domain": "eturbonews.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "COP31",
+            "2026 United Nations Climate Change Conference"
+          ],
+          "context": "the Turkish Mediterranean destination hosting COP31, the 2026 United Nations Climate Change Conference. The publication,",
+          "sampleHour": "2026-12-17T06:00:00.000Z"
+        },
+        {
+          "url": "https://maritime-executive.com/editorials/the-oil-spill-nobody-owned",
+          "domain": "maritime-executive.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "COP31"
+          ],
+          "context": "coastal livelihoods just as hard. COP31 in Antalya this month is a chance to put",
+          "sampleHour": "2026-12-17T09:00:00.000Z"
+        },
+        {
+          "url": "https://www.ghanamma.com/2026/12/17/ghana-undp-explore-stronger-partnership-on-climate-action-carbon-markets-and-waste-management-2/",
+          "domain": "www.ghanamma.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "COP31"
+          ],
+          "context": "the Ministry's Conference Room on Monday, December 14, 2026. The meeting focused on Ghana's post-COP31",
+          "sampleHour": "2026-12-17T12:00:00.000Z"
+        }
+      ],
+      "evidenceCount": 10,
+      "evidenceDomains": {
+        "thesun.ng": 1,
+        "allafrica.com": 2,
+        "www.parisguardian.com": 1,
+        "foreignpolicy.com": 1,
+        "islandsbusiness.com": 1,
+        "www.livemint.com": 1,
+        "eturbonews.com": 1,
+        "maritime-executive.com": 1,
+        "www.ghanamma.com": 1
+      },
+      "evidenceCoverage": 0.7692,
+      "reviewStatus": "manual_review_required",
+      "qualityFlags": [
+        "single_token_context_filtering_used",
+        "evidence_is_capped_sample_not_full_article_list"
+      ]
+    },
+    {
+      "id": "country-france",
+      "label": "France",
+      "category": "countries",
+      "locale": "global",
+      "matchedRecords": 176,
+      "uniqueArticles": 20,
+      "multiwordPhraseMatchedRecords": 0,
+      "contextFilteredMatchedRecords": 176,
+      "languageCounts": {
+        "en": 135,
+        "fr": 41
+      },
+      "aliasCounts": {
+        "France": 176
+      },
+      "matchQuality": "context_filtered_candidate_review_required",
+      "evidence": [
+        {
+          "url": "https://www.newsnow.co.uk/h/World+News/Europe/Western+Europe/France/Emmanuel+Macron",
+          "domain": "www.newsnow.co.uk",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "France"
+          ],
+          "context": "for France and Europe. About our Emmanuel Macron news Latest news on Emmanuel Macron, French",
+          "sampleHour": "2026-12-16T13:00:00.000Z"
+        },
+        {
+          "url": "https://www.digbycourier.ca/israeli-soldiers-killed-hostages-carrying-white-flags-mistaking-them-for-hamas-fighters/",
+          "domain": "www.digbycourier.ca",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "France"
+          ],
+          "context": "with a colleague of the French Consulate. \"France condemns this bombing of a residential building",
+          "sampleHour": "2026-12-16T18:00:00.000Z"
+        },
+        {
+          "url": "https://eturbonews.com/tourist-taxes-rising-worldwide-travel-costs-increase-in-2026/",
+          "domain": "eturbonews.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "France"
+          ],
+          "context": "taxes, while France plans higher levies on cruise passengers docking in ports such as Marseille",
+          "sampleHour": "2026-12-17T00:00:00.000Z"
+        },
+        {
+          "url": "https://gadget.co.za/izikomountainsdreams12t/",
+          "domain": "gadget.co.za",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "France"
+          ],
+          "context": "of the Embassy of France in South Africa, Lesotho and Malawi and the French Institute",
+          "sampleHour": "2026-12-17T01:00:00.000Z"
+        },
+        {
+          "url": "https://www.mycariboonow.com/88187/experience-bc/eat-drink-live/island-biome/",
+          "domain": "www.mycariboonow.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "France"
+          ],
+          "context": "Bordeaux wine can only come from the Bordeaux region in France, and Gouda should only",
+          "sampleHour": "2026-12-17T03:00:00.000Z"
+        },
+        {
+          "url": "https://allafrica.com/stories/202612170042.html",
+          "domain": "allafrica.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "France"
+          ],
+          "context": "operation? HD:France has a particularly important role because, when we talk about French-speaking Africa, this",
+          "sampleHour": "2026-12-17T05:00:00.000Z"
+        },
+        {
+          "url": "https://www.eurasiareview.com/17122026-france-u-k-conduct-first-ever-joint-nuclear-air-strike-drill/",
+          "domain": "www.eurasiareview.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "France"
+          ],
+          "context": "would extend its nuclear umbrella. In March 2026, French President Emmanuel Macron announced that France",
+          "sampleHour": "2026-12-17T06:00:00.000Z"
+        },
+        {
+          "url": "http://sublimemagazine.com/what-can-chefs-do-a-manifesto/",
+          "domain": "sublimemagazine.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "France"
+          ],
+          "context": "sell any dishes containing French ingredients – France is too far away. In 2011, St",
+          "sampleHour": "2026-12-17T08:00:00.000Z"
+        },
+        {
+          "url": "https://www.radiofrance.fr/franceinter/podcasts/serie-les-deportes",
+          "domain": "www.radiofrance.fr",
+          "lang": "fr",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "France"
+          ],
+          "context": "France Laurent Douzou, Historien, professeur émérite d'histoire contemporaine à l'Institut d'études politiques de Lyon, spécialiste",
+          "sampleHour": "2026-12-17T11:00:00.000Z"
+        },
+        {
+          "url": "https://www.azernews.az/region/269415.html",
+          "domain": "www.azernews.az",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "France"
+          ],
+          "context": "for investors. Since then, yields on French 10-year government bonds have declined to 4.48%. France,",
+          "sampleHour": "2026-12-17T12:00:00.000Z"
+        }
+      ],
+      "evidenceCount": 10,
+      "evidenceDomains": {
+        "www.newsnow.co.uk": 1,
+        "www.digbycourier.ca": 1,
+        "eturbonews.com": 1,
+        "gadget.co.za": 1,
+        "www.mycariboonow.com": 1,
+        "allafrica.com": 1,
+        "www.eurasiareview.com": 1,
+        "sublimemagazine.com": 1,
+        "www.radiofrance.fr": 1,
+        "www.azernews.az": 1
+      },
+      "evidenceCoverage": 0.5,
+      "reviewStatus": "manual_review_required",
+      "qualityFlags": [
+        "single_token_context_filtering_used",
+        "evidence_is_capped_sample_not_full_article_list"
+      ]
+    },
+    {
+      "id": "country-japan",
+      "label": "Japan",
+      "category": "countries",
+      "locale": "global",
+      "matchedRecords": 175,
+      "uniqueArticles": 18,
+      "multiwordPhraseMatchedRecords": 0,
+      "contextFilteredMatchedRecords": 175,
+      "languageCounts": {
+        "en": 175
+      },
+      "aliasCounts": {
+        "Japan": 175
+      },
+      "matchQuality": "context_filtered_candidate_review_required",
+      "evidence": [
+        {
+          "url": "https://www.archdaily.com/1034958/architectural-rebuilding-as-cultural-memory-the-paradox-of-ever-fresh-heritage",
+          "domain": "www.archdaily.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Japan"
+          ],
+          "context": "carry a community's cultural memory. Consider Osaka Castle, a palimpsest of rebuilding in Japan. First",
+          "sampleHour": "2026-12-16T13:00:00.000Z"
+        },
+        {
+          "url": "https://www.inquirer.com/food/restaurants/akira-70-cherry-hill-omakase-japanese-restaurant-20261216.html",
+          "domain": "www.inquirer.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Japan"
+          ],
+          "context": "Japan, refining his ideas about Japanese cooking. \"Omakase lets me fully express what I do",
+          "sampleHour": "2026-12-16T14:00:00.000Z"
+        },
+        {
+          "url": "https://www.fox6now.com/news/residents-push-back-tourism-visitor-fee-hikes",
+          "domain": "www.fox6now.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Japan"
+          ],
+          "context": "Kyoto, Japan, on Tuesday, Dec. 15, 2026. (Photo by Buddhika Weerasinghe/Bloomberg via Getty Images) article",
+          "sampleHour": "2026-12-16T18:00:00.000Z"
+        },
+        {
+          "url": "https://www.aol.com/articles/japan-australia-drive-asia-pe-230336000.html",
+          "domain": "www.aol.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Japan"
+          ],
+          "context": "ACCESS TO CAPITAL In Japan, PE firm EQT has raised its tender offer for Japanese",
+          "sampleHour": "2026-12-17T00:00:00.000Z"
+        },
+        {
+          "url": "https://www.mlbtraderumors.com/2026/12/yankees-to-re-sign-eli-morgan-to-minor-league-deal.html/email",
+          "domain": "www.mlbtraderumors.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Japan"
+          ],
+          "context": "of a Japanese player directly out of Japan since Tanaka in 2014 and the first",
+          "sampleHour": "2026-12-17T02:00:00.000Z"
+        },
+        {
+          "url": "https://eturbonews.com/united-airlines-new-international-destinations-2027/",
+          "domain": "eturbonews.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Japan"
+          ],
+          "context": "For many Americans, a first trip to Japan means Tokyo, Kyoto and Osaka. Okinawa offers",
+          "sampleHour": "2026-12-17T03:00:00.000Z"
+        },
+        {
+          "url": "https://paulgravett.com/articles/article/coco_wang",
+          "domain": "paulgravett.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Japan"
+          ],
+          "context": "from Japan I believe, it was around 2001, TuWen books by a Japanese comic artist",
+          "sampleHour": "2026-12-17T05:00:00.000Z"
+        },
+        {
+          "url": "http://www.asiabulletin.com/news/279508690/pr-newswire-expands-japan-distribution-network-with-jiji-press-and-yahoo-japan-news",
+          "domain": "www.asiabulletin.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Japan"
+          ],
+          "context": "Japanese market. To learn more about PR Newswire's Japan distribution offerings, visit www.prnewswire.com/apac or contact",
+          "sampleHour": "2026-12-17T06:00:00.000Z"
+        },
+        {
+          "url": "https://georgiatoday.ge/papuashvili-i-positively-assessed-japans-initiative-to-introduce-visa-free-travel-for-georgian-citizens/",
+          "domain": "georgiatoday.ge",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Japan"
+          ],
+          "context": "visa-free travel for Georgian citizens visiting Japan. \"I positively assessed the Japanese government's decision to",
+          "sampleHour": "2026-12-17T12:00:00.000Z"
+        }
+      ],
+      "evidenceCount": 9,
+      "evidenceDomains": {
+        "www.archdaily.com": 1,
+        "www.inquirer.com": 1,
+        "www.fox6now.com": 1,
+        "www.aol.com": 1,
+        "www.mlbtraderumors.com": 1,
+        "eturbonews.com": 1,
+        "paulgravett.com": 1,
+        "www.asiabulletin.com": 1,
+        "georgiatoday.ge": 1
+      },
+      "evidenceCoverage": 0.5,
+      "reviewStatus": "manual_review_required",
+      "qualityFlags": [
+        "single_token_context_filtering_used",
+        "evidence_is_capped_sample_not_full_article_list"
+      ]
+    },
+    {
+      "id": "city-paris",
+      "label": "Paris, France",
+      "category": "global_cities",
+      "locale": "global",
+      "matchedRecords": 924,
+      "uniqueArticles": 86,
+      "multiwordPhraseMatchedRecords": 0,
+      "contextFilteredMatchedRecords": 924,
+      "languageCounts": {
+        "en": 620,
+        "fr": 213,
+        "de": 27,
+        "ro": 15,
+        "es": 25,
+        "it": 12,
+        "tr": 12
+      },
+      "aliasCounts": {
+        "Paris": 924
+      },
+      "matchQuality": "context_filtered_candidate_review_required",
+      "evidence": [
+        {
+          "url": "https://ktul.com/news/nation-world/president-donald-trump-envoys-witkoff-kushner-oversee-massive-russia-ukraine-prisoner-swap-putin-zelenskyy-moscow-kyiv-war-mediation-belarus-holiday-ceasefire",
+          "domain": "ktul.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Paris"
+          ],
+          "context": "met Wednesday in Paris with French President Emmanuel Macron to seek backing, financing and industrial",
+          "sampleHour": "2026-12-16T13:00:00.000Z"
+        },
+        {
+          "url": "http://www.middleeaststar.com/news/279506968/remarkable-personalities-of-india-celebrating-excellence-innovation-and-impact",
+          "domain": "www.middleeaststar.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Paris"
+          ],
+          "context": "academic engagements include the prestigious IMCAS World Congress in Paris, France, and the joint congress",
+          "sampleHour": "2026-12-16T14:00:00.000Z"
+        },
+        {
+          "url": "http://www.taiwansun.com/news/279507637/pacific-avenue-capital-partners-to-acquire-advanced-polymer-technologies-business-from-ingevity",
+          "domain": "www.taiwansun.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Paris"
+          ],
+          "context": "global private equity firm, headquartered in Los Angeles with an office in Paris, France. The",
+          "sampleHour": "2026-12-16T15:00:00.000Z"
+        },
+        {
+          "url": "http://www.europesun.com/news/279507637/pacific-avenue-capital-partners-to-acquire-advanced-polymer-technologies-business-from-ingevity",
+          "domain": "www.europesun.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Paris"
+          ],
+          "context": "global private equity firm, headquartered in Los Angeles with an office in Paris, France. The",
+          "sampleHour": "2026-12-16T16:00:00.000Z"
+        },
+        {
+          "url": "http://www.hawaiitelegraph.com/news/279507637/pacific-avenue-capital-partners-to-acquire-advanced-polymer-technologies-business-from-ingevity",
+          "domain": "www.hawaiitelegraph.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Paris"
+          ],
+          "context": "global private equity firm, headquartered in Los Angeles with an office in Paris, France. The",
+          "sampleHour": "2026-12-16T18:00:00.000Z"
+        },
+        {
+          "url": "https://www.dailystar.co.uk/news/latest-news/killer-ai-bots-could-stopped-37983779",
+          "domain": "www.dailystar.co.uk",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Paris"
+          ],
+          "context": "Arika and published by Nintendo on February 18, 2019 in Paris, France / Tetris could",
+          "sampleHour": "2026-12-16T22:00:00.000Z"
+        },
+        {
+          "url": "http://www.cincinnatisun.com/news/279505682/leonardo-s-last-supper-to-get-major-conservation-work",
+          "domain": "www.cincinnatisun.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Paris"
+          ],
+          "context": "European museums, including the Louvre in Paris. Andrea C. Bonomi, president of the fund's advisory",
+          "sampleHour": "2026-12-16T23:00:00.000Z"
+        },
+        {
+          "url": "http://www.mexicostar.com/news/279505682/leonardo-s-last-supper-to-get-major-conservation-work",
+          "domain": "www.mexicostar.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Paris"
+          ],
+          "context": "European museums, including the Louvre in Paris. Andrea C. Bonomi, president of the fund's advisory",
+          "sampleHour": "2026-12-17T00:00:00.000Z"
+        },
+        {
+          "url": "https://wjtn.com/news-and-closings/entertainment-headlines/9b4dc95f49b6cd130786ccc0cc22fb48",
+          "domain": "wjtn.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Paris"
+          ],
+          "context": "a surprise, breathtaking return atop the Eiffel Tower for the opening ceremonies of the Paris",
+          "sampleHour": "2026-12-17T01:00:00.000Z"
+        },
+        {
+          "url": "https://eturbonews.com/st-peters-basilica-fourth-centenary-digital-ecosystem-religious-tourism/",
+          "domain": "eturbonews.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Paris"
+          ],
+          "context": "of Notre-Dame Cathedral in Paris using advanced 3D scanning to digital twin projects at sites",
+          "sampleHour": "2026-12-17T02:00:00.000Z"
+        },
+        {
+          "url": "https://www.gigwise.com/celine-dions-return-to-france-what-to-know-before-you-try-to-get-in/",
+          "domain": "www.gigwise.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Paris"
+          ],
+          "context": "Paris Match reports that a new album is planned for 2027. For anyone in France",
+          "sampleHour": "2026-12-17T03:00:00.000Z"
+        },
+        {
+          "url": "https://www.ghanamma.com/2026/12/17/tribute-to-french-holocaust-survivor-exposes-a-dark-history-le-pens-far-right-cannot-shake-off-14/",
+          "domain": "www.ghanamma.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Paris"
+          ],
+          "context": "France prepares for a national tribute to Kolinka at the Invalides in Paris, outrage at",
+          "sampleHour": "2026-12-17T04:00:00.000Z"
+        },
+        {
+          "url": "https://paulgravett.com/articles/article/pg_previews_feb_2011",
+          "domain": "paulgravett.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Paris"
+          ],
+          "context": "of Twenties Paris. Here's a YouTube interview (in French) with the writer and artist after",
+          "sampleHour": "2026-12-17T05:00:00.000Z"
+        },
+        {
+          "url": "https://www.smh.com.au/topic/olympics-606",
+          "domain": "www.smh.com.au",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Paris"
+          ],
+          "context": "Tuesday, Aug. 6, 2024, in Paris, France. (AP Photo/Frank Franklin II) Analysis Heritage and legacy",
+          "sampleHour": "2026-12-17T06:00:00.000Z"
+        },
+        {
+          "url": "https://www.foot-national.com/coupe-de-france/coupe-de-france-pourquoi-un-attaquant-de-national-2-ne-jouera-ni-contre-le-mans-ni-contre-le-psg-969779",
+          "domain": "www.foot-national.com",
+          "lang": "fr",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Paris"
+          ],
+          "context": "de France historique face au Paris Saint-Germain (ce samedi à 21h), l'attaquant récemment arrivé au",
+          "sampleHour": "2026-12-17T07:00:00.000Z"
+        },
+        {
+          "url": "https://www.ghanamma.com/2026/12/17/tribute-to-french-holocaust-survivor-exposes-a-dark-history-le-pens-far-right-cannot-shake-off-30/",
+          "domain": "www.ghanamma.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Paris"
+          ],
+          "context": "France prepares for a national tribute to Kolinka at the Invalides in Paris, outrage at",
+          "sampleHour": "2026-12-17T08:00:00.000Z"
+        },
+        {
+          "url": "https://news.webindia123.com/news/Articles/Business/20261217/4534029.html",
+          "domain": "news.webindia123.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Paris"
+          ],
+          "context": "Paris in October 2026, which brought together 17 Indian jewellery manufacturers and exporters with French",
+          "sampleHour": "2026-12-17T09:00:00.000Z"
+        },
+        {
+          "url": "https://www.radiofrance.fr/franceinter/podcasts/serie-les-deportes",
+          "domain": "www.radiofrance.fr",
+          "lang": "fr",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Paris"
+          ],
+          "context": ": Paris, juillet 1942\" (Flammarion, 2023), de \"La France et la Shoah - l'occupant, les",
+          "sampleHour": "2026-12-17T11:00:00.000Z"
+        },
+        {
+          "url": "http://www.bignewsnetwork.com/news/279509289/france-honours-bodour-al-qasimi-with-national-order-of-merit-rank",
+          "domain": "www.bignewsnetwork.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Paris"
+          ],
+          "context": "as Special Guest City at the Paris Book Fair. The event brought French President Emmanuel",
+          "sampleHour": "2026-12-17T12:00:00.000Z"
+        }
+      ],
+      "evidenceCount": 19,
+      "evidenceDomains": {
+        "ktul.com": 1,
+        "www.middleeaststar.com": 1,
+        "www.taiwansun.com": 1,
+        "www.europesun.com": 1,
+        "www.hawaiitelegraph.com": 1,
+        "www.dailystar.co.uk": 1,
+        "www.cincinnatisun.com": 1,
+        "www.mexicostar.com": 1,
+        "wjtn.com": 1,
+        "eturbonews.com": 1,
+        "www.gigwise.com": 1,
+        "www.ghanamma.com": 2,
+        "paulgravett.com": 1,
+        "www.smh.com.au": 1,
+        "www.foot-national.com": 1,
+        "news.webindia123.com": 1,
+        "www.radiofrance.fr": 1,
+        "www.bignewsnetwork.com": 1
+      },
+      "evidenceCoverage": 0.2209,
+      "reviewStatus": "manual_review_required",
+      "qualityFlags": [
+        "single_token_context_filtering_used",
+        "evidence_is_capped_sample_not_full_article_list"
+      ]
+    },
+    {
+      "id": "city-tokyo",
+      "label": "Tokyo, Japan",
+      "category": "global_cities",
+      "locale": "global",
+      "matchedRecords": 164,
+      "uniqueArticles": 13,
+      "multiwordPhraseMatchedRecords": 0,
+      "contextFilteredMatchedRecords": 164,
+      "languageCounts": {
+        "en": 157,
+        "da": 7
+      },
+      "aliasCounts": {
+        "Tokyo": 164
+      },
+      "matchQuality": "context_filtered_candidate_review_required",
+      "evidence": [
+        {
+          "url": "https://nationalpost.com/press-releases/business-wire/5-million-downloads-in-about-1-year-since-launch-tabelogs-multilingual-app-for-travelers-to-japan/",
+          "domain": "nationalpost.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Tokyo"
+          ],
+          "context": "local diners in Japan) Over 80,000 restaurants available for instant online booking(*5) — from Tokyo,",
+          "sampleHour": "2026-12-16T13:00:00.000Z"
+        },
+        {
+          "url": "https://www.creativeboom.com/insight/googles-yi-xiang-on-how-to-build-a-design-career-across-global-borders/",
+          "domain": "www.creativeboom.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Tokyo"
+          ],
+          "context": "Tokyo, I discovered that cultural differences really are a thing. The Japanese people I made",
+          "sampleHour": "2026-12-16T18:00:00.000Z"
+        },
+        {
+          "url": "https://undeadwalking.com/amc-next-big-walking-dead-idea-might-be-best-yet",
+          "domain": "undeadwalking.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Tokyo"
+          ],
+          "context": "an anime show that we're producing in Japan that is set in Tokyo during the",
+          "sampleHour": "2026-12-16T22:00:00.000Z"
+        },
+        {
+          "url": "https://metropolisjapan.com/events/maroon-5-tokyo-2027/",
+          "domain": "metropolisjapan.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Tokyo"
+          ],
+          "context": "first Japan visit since three sold-out Tokyo Dome shows in February 2025. Browse our roundup",
+          "sampleHour": "2026-12-16T23:00:00.000Z"
+        },
+        {
+          "url": "https://finchannel.com/altria-and-japan-tobacco-raise-imperial-proposal-to-38-after-two-rejections/145482/american-business-trends/stock-prices/2026/12/",
+          "domain": "finchannel.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Tokyo"
+          ],
+          "context": "to completion. (The FINANCIAL) — Altria Group (NYSE: MO) and Japan Tobacco (Tokyo: 2914) have",
+          "sampleHour": "2026-12-17T01:00:00.000Z"
+        },
+        {
+          "url": "https://eturbonews.com/united-airlines-new-international-destinations-2027/",
+          "domain": "eturbonews.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Tokyo"
+          ],
+          "context": "Francisco–Okinawa, beginning March 27, 2027 For many Americans, a first trip to Japan means Tokyo,",
+          "sampleHour": "2026-12-17T03:00:00.000Z"
+        },
+        {
+          "url": "https://kdhnews.com/news/world/police-arrest-former-and-serving-members-of-japans-military-in-officers-death-linked-to-hazing/article_3d66b0a8-97df-558d-994f-b048b4dab4c3.html",
+          "domain": "kdhnews.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Tokyo"
+          ],
+          "context": "reported cases involved abuse of power. TOKYO (AP) — Japanese police announced Thursday they arrested",
+          "sampleHour": "2026-12-17T06:00:00.000Z"
+        },
+        {
+          "url": "https://www.worldoil.com/news/2026/5/27/dallas-fed-s-logan-says-u-s-shale-can-t-offset-hormuz-disruption/",
+          "domain": "www.worldoil.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Tokyo"
+          ],
+          "context": "Bank of Japan conference in Tokyo. About 10% of global oil supplies have been trapped",
+          "sampleHour": "2026-12-17T08:00:00.000Z"
+        },
+        {
+          "url": "https://www.nippon.com/en/articles/-/59105",
+          "domain": "www.nippon.com",
+          "lang": "en",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Tokyo"
+          ],
+          "context": "The Jiji Press, Ltd.] Tokyo, Dec. 17 (Jiji Press)--Nearly half of people in Japan oppose",
+          "sampleHour": "2026-12-17T09:00:00.000Z"
+        }
+      ],
+      "evidenceCount": 9,
+      "evidenceDomains": {
+        "nationalpost.com": 1,
+        "www.creativeboom.com": 1,
+        "undeadwalking.com": 1,
+        "metropolisjapan.com": 1,
+        "finchannel.com": 1,
+        "eturbonews.com": 1,
+        "kdhnews.com": 1,
+        "www.worldoil.com": 1,
+        "www.nippon.com": 1
+      },
+      "evidenceCoverage": 0.6923,
+      "reviewStatus": "manual_review_required",
+      "qualityFlags": [
+        "single_token_context_filtering_used",
+        "evidence_is_capped_sample_not_full_article_list"
+      ]
+    },
+    {
+      "id": "city-gdansk",
+      "label": "Gdańsk, Poland",
+      "category": "polish_cities",
+      "locale": "polish_language_media",
+      "matchedRecords": 5,
+      "uniqueArticles": 1,
+      "multiwordPhraseMatchedRecords": 0,
+      "contextFilteredMatchedRecords": 5,
+      "languageCounts": {
+        "pl": 5
+      },
+      "aliasCounts": {
+        "Gdańsk": 5,
+        "Gdansk": 5
+      },
+      "matchQuality": "context_filtered_candidate_review_required",
+      "evidence": [
+        {
+          "url": "https://radiogdansk.pl/audycje/patent-na-sternika/2026/11/25/orp-iskra-chluba-gdyni-i-108-rocznica-utworzenia-marynarki-wojennej/",
+          "domain": "radiogdansk.pl",
+          "lang": "pl",
+          "matchType": "context_filtered_single_token",
+          "aliasMatches": [
+            "Gdańsk",
+            "Gdansk"
+          ],
+          "context": "ORP Gopło (fot. Radio Gdańsk) Przedstawiciele wojska i władz samorządowych złożą kwiaty przed Pomnikiem Polski",
+          "sampleHour": "2026-12-16T13:00:00.000Z"
+        }
+      ],
+      "evidenceCount": 1,
+      "evidenceDomains": {
+        "radiogdansk.pl": 1
+      },
+      "evidenceCoverage": 1,
+      "reviewStatus": "manual_review_required",
+      "qualityFlags": [
+        "low_unique_article_volume",
+        "single_token_context_filtering_used"
+      ]
+    },
+    {
+      "id": "city-krakow",
+      "label": "Kraków, Poland",
+      "category": "polish_cities",
+      "locale": "polish_language_media",
+      "matchedRecords": 0,
+      "uniqueArticles": 0,
+      "multiwordPhraseMatchedRecords": 0,
+      "contextFilteredMatchedRecords": 0,
+      "languageCounts": {},
+      "aliasCounts": {},
+      "matchQuality": "context_filtered_candidate_review_required",
+      "evidence": [],
+      "evidenceCount": 0,
+      "evidenceDomains": {},
+      "evidenceCoverage": 0,
+      "reviewStatus": "manual_review_required",
+      "qualityFlags": [
+        "no_unique_articles_in_sample"
+      ]
+    },
+    {
+      "id": "person-donald-tusk",
+      "label": "Donald Tusk",
+      "category": "people_in_polish_media",
+      "locale": "polish_language_media",
+      "matchedRecords": 83,
+      "uniqueArticles": 4,
+      "multiwordPhraseMatchedRecords": 83,
+      "contextFilteredMatchedRecords": 0,
+      "languageCounts": {
+        "pl": 83
+      },
+      "aliasCounts": {
+        "Donald Tusk": 83
+      },
+      "matchQuality": "multiword_phrase_candidate_review_required",
+      "evidence": [
+        {
+          "url": "http://wpolityce.pl/polityka/to-zaboli-tuska-prezydent-bez-ogrodek-jest-starszym-czlowiekiem,413664",
+          "domain": "wpolityce.pl",
+          "lang": "pl",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Donald Tusk"
+          ],
+          "context": "miłego - zaznaczył Karol Nawrocki. Pan premier Donald Tusk jest też starszym człowiekiem, więc jako",
+          "sampleHour": "2026-12-17T12:00:00.000Z"
+        }
+      ],
+      "evidenceCount": 1,
+      "evidenceDomains": {
+        "wpolityce.pl": 1
+      },
+      "evidenceCoverage": 0.25,
+      "reviewStatus": "manual_review_required",
+      "qualityFlags": [
+        "low_unique_article_volume",
+        "evidence_is_capped_sample_not_full_article_list"
+      ]
+    },
+    {
+      "id": "person-robert-lewandowski",
+      "label": "Robert Lewandowski",
+      "category": "people_in_polish_media",
+      "locale": "polish_language_media",
+      "matchedRecords": 28,
+      "uniqueArticles": 1,
+      "multiwordPhraseMatchedRecords": 28,
+      "contextFilteredMatchedRecords": 0,
+      "languageCounts": {
+        "pl": 28
+      },
+      "aliasCounts": {
+        "Robert Lewandowski": 28
+      },
+      "matchQuality": "multiword_phrase_candidate_review_required",
+      "evidence": [
+        {
+          "url": "https://www.polityka.pl/tygodnikpolityka/kraj/2367797,1,mural-z-rl9-nawrocki-tym-razem-bez-weta-uwaga-na-grype-5-tematow-o-ktorych-warto-wiedziec.read",
+          "domain": "www.polityka.pl",
+          "lang": "pl",
+          "matchType": "multiword_phrase",
+          "aliasMatches": [
+            "Robert Lewandowski"
+          ],
+          "context": "Wizerunek Lewandowskiego powstał na podstawie zdjęć Piotra Kuczy. Robert Lewandowski to najsławniejszy polski piłkarz, napastnik",
+          "sampleHour": "2026-12-17T11:00:00.000Z"
+        }
+      ],
+      "evidenceCount": 1,
+      "evidenceDomains": {
+        "www.polityka.pl": 1
+      },
+      "evidenceCoverage": 1,
+      "reviewStatus": "manual_review_required",
+      "qualityFlags": [
+        "low_unique_article_volume"
+      ]
+    }
+  ]
+}
